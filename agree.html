@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAAAAAAA</title>
+    <link rel="shortcut icon" href="./images/favicon/icons8-love-color-32.png" type="image/x-icon">
+    <link rel="stylesheet" href="./styles/reset.css">
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+
+<body>
+    <div class="hearts"></div>
+
+    <div class="cursor"></div>
+
+    <main class="main">
+        <section class="message-block video-block">
+            <video class="shorts-video" src="images/Dame Da Ne Original Template Video - Baka Mitai (DEEPFAKE MEME).mp4" autoplay loop playsinline controls>
+            </video>
+            <p class="love-text">Люблю тебя балапаным <span class="love-heart">❤</span></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        const shortsVideo = document.querySelector('.shorts-video');
+        if (shortsVideo) {
+            shortsVideo.volume = 1;
+            const tryPlay = () => shortsVideo.play().catch(() => {});
+            tryPlay();
+            const enableSound = () => {
+                shortsVideo.muted = false;
+                tryPlay();
+                document.removeEventListener('click', enableSound);
+                document.removeEventListener('touchstart', enableSound);
+            };
+            document.addEventListener('click', enableSound);
+            document.addEventListener('touchstart', enableSound);
+        }
+    </script>
+</body>
+
+</html>
